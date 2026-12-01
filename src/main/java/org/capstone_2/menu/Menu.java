@@ -17,6 +17,8 @@ public class Menu {
     private final List<String> sauces = new ArrayList<>();
     private final List<String> sides = new ArrayList<>();
     private final List<String> drinkFlavors = new ArrayList<>();
+    private final double garlicKnotPrice = 1.50;
+
 
     public Menu() {
         pizzaSizes.put(8, new PizzaSize(8, 8.50, 1.00, 0.50, 0.75, 0.30));
@@ -55,7 +57,7 @@ public class Menu {
         return meats;
     }
 
-    public List<String> getCheese() {
+    public List<String> getCheeses() {
         return cheeses;
     }
 
@@ -77,5 +79,9 @@ public class Menu {
 
     public List<String> getDrinkFlavors() {
         return drinkFlavors;
+    }
+
+    public double getGarlicKnotPrice() {
+        return garlicKnotPrice;
     }
 }
