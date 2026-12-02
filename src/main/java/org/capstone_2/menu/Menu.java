@@ -49,7 +49,7 @@ public class Menu {
         return pizzaSizes.get(inches);
     }
 
-    public DrinkSize getDrinkSizes(String name) {
+    public DrinkSize getDrinkSize(String name) {
         return drinkSizes.get(name);
     }
 
