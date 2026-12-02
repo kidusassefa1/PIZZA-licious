@@ -14,6 +14,6 @@ public class GarlicKnot implements Product {
 
     @Override
     public String getDetails() {
-        return String.format("Garlic Knots - %.2f", price);
+        return String.format("Garlic Knots - $%.2f", price);
     }
 }
