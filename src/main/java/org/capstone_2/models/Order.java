@@ -34,11 +34,7 @@ public class Order {
     }
 
     public double getTotal() {
-        double total = 0.0;
-        for (Product product : items) {
-            total += product.getPrice();
-        }
-        return total;
+        return items.stream().mapToDouble(Product::getPrice).sum();
     }
 
     public String getDetails() {

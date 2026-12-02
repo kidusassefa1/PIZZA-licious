@@ -52,12 +52,7 @@ public class Pizza implements Product {
 
     @Override
     public double getPrice() {
-        double total = size.getBasePrice();
-
-        for (Topping topping : toppings) {
-            total += topping.getPrice(size);
-        }
-        return total;
+        return size.getBasePrice() + toppings.stream().mapToDouble(topping -> topping.getPrice(size)).sum();
     }
 
     @Override
