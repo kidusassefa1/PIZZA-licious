@@ -49,7 +49,7 @@ public class Order {
             details += "\n------------------------\n";
         }
 
-        details += String.format("Total: %.2f", getTotal());
+        details += String.format("Total: $%.2f", getTotal());
 
         return details;
     }
