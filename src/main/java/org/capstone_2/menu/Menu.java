@@ -45,12 +45,12 @@ public class Menu {
 
     }
 
-    public Map<Integer, PizzaSize> getPizzaSizes() {
-        return pizzaSizes;
+    public PizzaSize getPizzaSize(int inches) {
+        return pizzaSizes.get(inches);
     }
 
-    public Map<String, DrinkSize> getDrinkSizes() {
-        return drinkSizes;
+    public DrinkSize getDrinkSizes(String name) {
+        return drinkSizes.get(name);
     }
 
     public List<String> getMeats() {
