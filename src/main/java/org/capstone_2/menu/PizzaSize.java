@@ -18,10 +18,6 @@ public class PizzaSize {
         this.extraCheesePrice = extraCheesePrice;
     }
 
-    public int getInch() {
-        return inches;
-    }
-
     public int getInches() {
         return inches;
     }
