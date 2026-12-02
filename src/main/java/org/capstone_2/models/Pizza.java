@@ -59,7 +59,7 @@ public class Pizza implements Product {
     public String getDetails() {
         String details = "";
 
-        details += size.getInches() + "\" Pizza - $.2f" + size.getBasePrice() + "\n";
+        details += size.getInches() + String.format("\" Pizza - $%.2f", size.getBasePrice()) + "\n";
         details += "Crust: " + crust + "\n";
         details += "Stuffed Crust: " + (stuffedCrust ? "Yes" : "No") + "\n";
 
