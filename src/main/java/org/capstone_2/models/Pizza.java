@@ -26,8 +26,9 @@ public class Pizza implements Product {
         toppings.add(topping);
     }
 
-    public void removeTopping(Topping topping) {
-        toppings.remove(topping);
+    public void removeTopping(String name) {
+        toppings.removeIf(topping ->
+                topping.getName().equalsIgnoreCase(name));
     }
 
     public void addSauce(String sauce) {
@@ -62,9 +63,9 @@ public class Pizza implements Product {
         details += size.getInches() + String.format("\" Pizza - $%.2f", size.getBasePrice()) + "\n";
         details += "Crust: " + crust + "\n";
         details += "Stuffed Crust: " + (stuffedCrust ? "Yes" : "No") + "\n";
+        details += "Sauces: " + String.join(", ", sauces) + "\n";
 
         details += "Toppings:\n";
-
         for (Topping topping : toppings) {
             details += "- " + topping.getName();
 
@@ -76,7 +77,6 @@ public class Pizza implements Product {
 
         }
 
-        details += "Sauces: " + String.join(", ", sauces) + "\n";
         if (!sides.isEmpty()) {
             details += "Sides: " + String.join(", ", sides) + "\n";
         }
