@@ -18,6 +18,9 @@ import org.capstone_2.models.toppings.Topping;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Runs the console-based point of sale, manages the active order, and guides customers through product selection and checkout.
+ */
 public class UserInterface {
 
     private final Scanner scanner = new Scanner(System.in);
@@ -25,11 +28,19 @@ public class UserInterface {
     private Order currentOrder;
 
 
+    /**
+     * Starts the console application.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
         UserInterface ui = new UserInterface();
         ui.display();
     }
 
+    /**
+     * Runs the home-screen loop until the user chooses to exit.
+     */
     public void display() {
 
         boolean running = true;
@@ -56,6 +67,9 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Displays the new-order and exit options.
+     */
     private void displayHomeScreen() {
         System.out.println("\n===== PIZZA-LICIOUS =====");
         System.out.println("1) New Order");
@@ -63,6 +77,9 @@ public class UserInterface {
         System.out.print("Select an option: ");
     }
 
+    /**
+     * Displays the active order and processes actions until it is completed or cancelled.
+     */
     private void displayOrderScreen() {
         while (currentOrder != null) {
 
@@ -110,6 +127,9 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Creates a custom or signature pizza, allows customization, and adds it to the active order.
+     */
     private void addPizza() {
         System.out.println("\n===== ADD PIZZA =====");
         System.out.println("1) Custom Pizza");
@@ -149,6 +169,11 @@ public class UserInterface {
         System.out.println("Pizza added successfully!");
     }
 
+    /**
+     * Prompts for crust and size to create a custom pizza.
+     *
+     * @return the new pizza, or {@code null} if the user goes back
+     */
     private Pizza createCustomPizza() {
         String crust = selectOption(menu.getCrusts(), "Select crust");
 
@@ -165,6 +190,11 @@ public class UserInterface {
         return new Pizza(size, crust);
     }
 
+    /**
+     * Displays the pizza details and lets the user add or remove ingredients and change stuffed crust until finished.
+     *
+     * @param pizza pizza being customized
+     */
     private void customizePizza(Pizza pizza) {
         while (true) {
 
@@ -214,6 +244,13 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Displays numbered options and repeats the prompt until a valid selection or Back is entered.
+     *
+     * @param options available choices
+     * @param message message displayed above the choices
+     * @return the selected string, or {@code null} when Back is selected
+     */
     private String selectOption(List<String> options, String message){
         while (true) {
             System.out.println(message);
@@ -240,6 +277,11 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Displays available pizza sizes and their base prices and validates the selection.
+     *
+     * @return the selected size, or {@code null} when Back is selected
+     */
     private PizzaSize selectPizzaSize() {
         while (true) {
             System.out.println("\nSelect pizza size:");
@@ -268,6 +310,11 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Prompts for a drink size and flavor, then adds the selected drink to the active order.
+     *
+     * @throws NumberFormatException if the drink flavor input is not an integer
+     */
     private void addDrink() {
         System.out.println("\n===== ADD DRINK =====");
 
@@ -322,6 +369,9 @@ public class UserInterface {
         System.out.println("Drink added successfully!");
     }
 
+    /**
+     * Adds one serving of garlic knots using the menu price.
+     */
     private void addGarlicKnots() {
 
         GarlicKnot garlicKnot = new GarlicKnot(menu.getGarlicKnotPrice());
@@ -331,6 +381,11 @@ public class UserInterface {
         System.out.println("Garlic Knots added successfully!");
     }
 
+    /**
+     * Displays topping categories and allows repeated selections until Done is chosen.
+     *
+     * @param pizza pizza receiving the toppings
+     */
     private void selectToppings(Pizza pizza) {
         while (true) {
 
@@ -365,6 +420,11 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Displays the currently selected topping names and removes the chosen topping.
+     *
+     * @param pizza pizza to remove toppings from
+     */
     private void removeToppings(Pizza pizza) {
         List<String> names = pizza.getToppings().stream().map(Topping::getName).toList();
 
@@ -381,6 +441,11 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Prompts for a meat topping and its extra-portion preference, then adds it to the pizza.
+     *
+     * @param pizza pizza receiving the meat topping
+     */
     private void selectMeat(Pizza pizza) {
         String meat = selectOption(menu.getMeats(), "Select Meat:");
         if (meat == null) {
@@ -393,6 +458,11 @@ public class UserInterface {
         System.out.printf("%s added successfully!", meat);
     }
 
+    /**
+     * Prompts for a cheese topping and its extra-portion preference, then adds it to the pizza.
+     *
+     * @param pizza pizza receiving the cheese topping
+     */
     private void selectCheese(Pizza pizza) {
         String cheese = selectOption(menu.getCheeses(), "Select Cheese:");
         if (cheese == null) {
@@ -405,6 +475,11 @@ public class UserInterface {
         System.out.printf("%s added successfully!", cheese);
     }
 
+    /**
+     * Allows repeated selection of regular toppings and their extra-portion preferences until Back is chosen.
+     *
+     * @param pizza pizza receiving the regular toppings
+     */
     private void selectRegularTopping(Pizza pizza) {
         while(true) {
             String topping = selectOption(menu.getRegularToppings(), "Select regular topping:");
@@ -421,6 +496,12 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Repeats a yes-or-no prompt until a valid response is entered.
+     *
+     * @param message question to display
+     * @return {@code true} for Y and {@code false} for N
+     */
     private boolean askYesNo(String message) {
         while (true) {
 
@@ -439,6 +520,11 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Allows multiple sauce selections and rejects sauces already on the pizza.
+     *
+     * @param pizza pizza receiving the sauces
+     */
     private void selectSauces(Pizza pizza) {
         while (true) {
             String sauce = selectOption(menu.getSauces(), "\nSelect Sauce:");
@@ -455,6 +541,11 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Lets the user remove a selected sauce if any are present.
+     *
+     * @param pizza pizza to remove a sauce from
+     */
     private void removeSauces(Pizza pizza) {
         if (pizza.getSauces().isEmpty()) {
             System.out.println("No sauces to remove.");
@@ -468,6 +559,11 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Allows multiple side selections and rejects sides already on the pizza.
+     *
+     * @param pizza pizza receiving the sides
+     */
     private void selectSides(Pizza pizza) {
         while (true) {
             String side = selectOption(menu.getSides(), "Select side");
@@ -484,6 +580,11 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Lets the user remove a selected side if any are present.
+     *
+     * @param pizza pizza to remove a side from
+     */
     private void removeSides(Pizza pizza) {
         if (pizza.getSides().isEmpty()) {
             System.out.println("No sides to remove.");
@@ -497,6 +598,11 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Rejects empty orders, displays the order details, and lets the customer confirm and save a receipt or cancel.
+     *
+     * @throws RuntimeException if saving the receipt fails
+     */
     private void checkout() {
         if (currentOrder.isEmpty()) {
             System.out.println("Cannot checkout an empty order.");
@@ -531,6 +637,9 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Clears the active order so the application returns to the home screen.
+     */
     private void cancelOrder() {
         currentOrder = null;
         System.out.println("Order cancelled.");
