@@ -1,7 +1,5 @@
 package org.capstone_2.menu;
 
-import org.capstone_2.models.Pizza;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

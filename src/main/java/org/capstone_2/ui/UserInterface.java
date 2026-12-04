@@ -15,7 +15,6 @@ import org.capstone_2.models.toppings.MeatTopping;
 import org.capstone_2.models.toppings.RegularTopping;
 import org.capstone_2.models.toppings.Topping;
 
-import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
