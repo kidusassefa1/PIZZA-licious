@@ -25,8 +25,8 @@ The main focus of this project was applying object-oriented programming to a rea
 
 ## Documentation
 
-- ![UML Class Diagram](docs/class-diagram.png)
-- [JavaDoc Documentation](docs/javadoc/index.html)
+![UML Class Diagram](docs/class-diagram.png)
+[JavaDoc Documentation](docs/javadoc/index.html)
 
 ## How to Run
 
