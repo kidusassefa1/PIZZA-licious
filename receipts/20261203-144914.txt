@@ -1,0 +1,14 @@
+ORDER DETAILS
+8" Pizza - $8.50
+Crust: Regular
+Stuffed Crust: No
+Sauces: Marinara
+Toppings:
+- Bell Peppers - $0.00
+- Spinach - $0.00
+- Olives - $0.00
+- Onions - $0.00
+- Mozzarella - $0.75
+Price: $9.25
+------------------------
+Total: $9.25

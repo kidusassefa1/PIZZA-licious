@@ -1,0 +1,15 @@
+ORDER DETAILS
+12" Pizza - $12.00
+Crust: Regular
+Stuffed Crust: No
+Sauces: Marinara
+Toppings:
+- Mozzarella - $1.50
+- Tomatoes - $0.00
+- Basil - $0.00
+Sides: Olive Oil
+Price: $13.50
+------------------------
+Coke (Large) - $3.00
+------------------------
+Total: $16.50

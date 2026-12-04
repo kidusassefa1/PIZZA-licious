@@ -1,0 +1,26 @@
+ORDER DETAILS
+12" Pizza - $12.0
+Crust: Thin
+Stuffed Crust: No
+Toppings:
+- Pepperoni (Extra) - $3.0
+- Ham (Extra) - $3.0
+- Feta - $1.5
+Sauces: Marinara
+Price: $19.50
+------------------------
+16" Pizza - $16.5
+Crust: Thin
+Stuffed Crust: No
+Toppings:
+- Pepperoni (Extra) - $4.5
+- Ham (Extra) - $4.5
+- Feta - $2.25
+Sauces: BBQ
+Price: $27.75
+------------------------
+Coke (Large) - $3.00
+------------------------
+Garlic Knots - $1.50
+------------------------
+Total: 51.75
