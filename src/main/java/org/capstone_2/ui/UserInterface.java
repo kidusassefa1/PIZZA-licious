@@ -175,7 +175,7 @@ public class UserInterface {
      * @return the new pizza, or {@code null} if the user goes back
      */
     private Pizza createCustomPizza() {
-        String crust = selectOption(menu.getCrusts(), "Select crust");
+        String crust = selectOption(menu.getCrusts(), "Select crust:");
 
         if (crust == null) {
             return null;
@@ -201,10 +201,10 @@ public class UserInterface {
             System.out.println("\n===== CUSTOMIZE PIZZA =====");
             System.out.println(pizza.getDetails());
 
-            System.out.println("\n1) Add Toppings");
-            System.out.println("2) Remove Toppings");
-            System.out.println("3) Add Sauces");
-            System.out.println("4) Remove Sauces");
+            System.out.println("\n1) Add Sauces");
+            System.out.println("2) Remove Sauces");
+            System.out.println("3) Add Toppings");
+            System.out.println("4) Remove Toppings");
             System.out.println("5) Add Sides");
             System.out.println("6) Remove Sides");
             System.out.println("7) Change Stuffed Crust");
@@ -215,16 +215,16 @@ public class UserInterface {
 
             switch (choice) {
                 case "1":
-                    selectToppings(pizza);
-                    break;
-                case "2":
-                    removeToppings(pizza);
-                    break;
-                case "3":
                     selectSauces(pizza);
                     break;
-                case "4":
+                case "2":
                     removeSauces(pizza);
+                    break;
+                case "3":
+                    selectToppings(pizza);
+                    break;
+                case "4":
+                    removeToppings(pizza);
                     break;
                 case "5":
                     selectSides(pizza);
