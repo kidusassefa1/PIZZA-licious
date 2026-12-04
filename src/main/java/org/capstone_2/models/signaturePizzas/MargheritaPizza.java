@@ -21,6 +21,6 @@ public class MargheritaPizza extends Pizza {
         addTopping(new RegularTopping("Basil", false));
 
         addSauce("Marinara");
-        addSide("Olive Oil");
+        addSauce("Olive Oil");
     }
 }
